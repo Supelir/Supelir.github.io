@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Huskys oder Amsterdam</title>
+<meta name="claude:search" content="Interaktive Überraschungsseite zum Durchklicken: zwei Ideen für ein gemeinsames Erlebnis, ein Husky-Wochenende im Schwarzwald und der Königstag in Amsterdam. Man deckt Hinweise auf, rät, fährt Schlitten, setzt zwei Leuten Kronen auf, mischt einen Techno-Beat, rubbelt zwei Tickets frei und wählt eins aus. Illustriert und mit Fotos eines Paares, erst verschneit, dann knallorange.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}img{max-width:100%}
+:root{color-scheme:light;--ink:#12242b;--snow:#eef5f8;--or:#f26a00;--gold:#ffcf70;--vio:#2a1147}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:#fff;font:500 17px/1.45 Rubik,system-ui,sans-serif;overflow:hidden}
+section{position:absolute;inset:0;overflow:hidden auto;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background-size:cover;background-position:var(--p,50%) 100%;padding:max(28px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(92px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+section>*{position:relative;z-index:2}
+h1{font-weight:800;font-size:clamp(33px,5.4vw,60px);line-height:1.05;margin:0 0 12px;max-width:15ch;text-wrap:balance}
+p{margin:0 0 10px;max-width:44ch;font-size:clamp(17px,1.7vw,21px)}
+.dark{color:var(--ink)}.orange{background-color:var(--or);color:var(--ink)}
+.tafel{background:var(--vio);color:#fff;border-radius:18px;padding:22px 24px 14px;align-self:flex-start;max-width:640px}
+button{font:500 17px/1.2 Rubik,system-ui,sans-serif;min-height:48px;padding:12px 20px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.an{background:var(--gold)}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
+nav button{pointer-events:auto;box-shadow:0 3px 0 #0005}#weiter{background:var(--ink);color:#fff;border:2px solid #fff}#zurueck{background:#fff}
+#say{min-height:1.5em;font-weight:500}
+/* Hinweise */
+.karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px}
+.karten button{min-height:120px;font-size:clamp(17px,2vw,24px);font-weight:800;background:#234a5a;color:#fff;border:2px dashed #a9d3e2;text-align:left}
+.karten .auf{background:#fff;color:var(--ink);border:2px solid #fff;opacity:1}
+@media(max-width:600px){#huette .row{display:grid;grid-template-columns:1fr 1fr}.karten{grid-template-columns:1fr;gap:10px}.karten button{min-height:64px}}
+#husky{position:absolute;z-index:1;right:7vw;bottom:11vh;height:min(68vh,58vw);min-height:250px;padding:0;background:none;transform-origin:50% 100%}
+#husky img{height:100%;max-width:none;display:block}
+@media(max-width:600px){#husky{right:50%;translate:50% 0;height:46vh}}
+.wackel{animation:w .4s 2}@keyframes w{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.herz{position:absolute;z-index:9;width:34px;pointer-events:none;animation:hoch 1.3s ease-out forwards}
+@keyframes hoch{to{transform:translate(var(--x),-190px) scale(1.4);opacity:0}}
+#schlitten{position:absolute;z-index:1;bottom:20vh;left:3vw;width:min(62vw,800px);max-width:none;transition:transform 1.5s cubic-bezier(.4,0,.3,1)}
+@media(max-width:600px){#schlitten{width:150vw;left:1vw;bottom:23vh}#stadt,#huette{justify-content:flex-start}}
+#dunkel{position:absolute;inset:0;z-index:0;background:linear-gradient(#0b1626,#1b2f4a);opacity:0;transition:opacity 1.5s}
+#nacht{position:absolute;inset:0;z-index:0;background:#050b14;opacity:.72;transition:opacity .6s}
+.kosten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:18px 0}
+.kosten div{background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px}
+.kosten b{display:block;font-size:clamp(26px,3.4vw,42px);font-weight:800;line-height:1.1}
+.summe{font-weight:800;font-size:clamp(24px,3.6vw,42px);line-height:1.15;max-width:none}
+@media(max-width:600px){.kosten{grid-template-columns:1fr;gap:10px}.kosten div{padding:12px 16px}}
+#oder h1{font-size:clamp(72px,15vw,180px);margin-top:12vh}
+#wisch{position:fixed;inset:0;z-index:30;background:var(--or);transform:translateX(180%) skewX(-12deg) scaleX(1.4);pointer-events:none}
+.los{animation:wi 1.3s ease-in-out}@keyframes wi{45%,55%{transform:skewX(-12deg) scaleX(1.4)}100%{transform:translateX(-160%) skewX(-12deg) scaleX(1.4)}}
+#grau{position:absolute;inset:0;z-index:0;background:inherit;filter:grayscale(1) brightness(.75)}
+input[type=range]{width:min(420px,100%);height:44px;accent-color:var(--or)}
+label.reg{background:var(--vio);color:#fff;border-radius:16px;padding:14px 20px;display:block;width:min(330px,100%)}
+.konf{position:fixed;z-index:25;top:-24px;width:11px;height:19px;border-radius:2px;pointer-events:none;animation:fall var(--t) linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(700deg)}}
+#paar{position:absolute;z-index:1;right:13vw;bottom:0;display:flex;gap:1vw;align-items:flex-end;--k:min(29vh,19vw)}.fig{display:flex;flex-direction:column;align-items:center;width:calc(var(--k)*1.25)}.fig span{position:relative;z-index:2;margin-bottom:calc(var(--k)*-.1)}#paar img{display:block;height:var(--k);max-width:none}.leib{width:calc(var(--k)*1.25);overflow:visible}.kr{position:absolute;z-index:2;left:14%;width:72%;bottom:84%;transform:translateY(-80vh);transition:transform .8s cubic-bezier(.5,0,.6,1.25)}.ja .kr{transform:rotate(-4deg)}.fig+.fig .kr{transition-delay:.2s}.arm{transition:transform .5s .8s}.l{transform-origin:62px 40px}.r{transform-origin:138px 40px}.ja .l{transform:rotate(118deg)}.ja .r{transform:rotate(-118deg)}#koenig p{max-width:32ch}@media(max-width:600px){#paar{right:50%;translate:50% 0;bottom:11vh;--k:18vh}}
+#takt{position:absolute;inset:0;z-index:0;background:var(--or);opacity:0}
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(400px,100%)}
+.pads button{min-height:72px;font-weight:800;background:#4b2379;color:#fff;border:2px solid #a77be0}.pads .an{background:var(--or);color:var(--ink);border-color:var(--gold)}
+#bahn{position:absolute;z-index:3;left:37vw;top:27vh;transform:rotate(-4deg);animation:auf .4s}#bahn img{height:min(37vh,400px);width:auto}@media(max-width:600px){#club{--p:69%!important}#bahn{left:3vw;top:24vh}#bahn img{height:23vh}}
+#boot{position:absolute;z-index:1;right:4vw;bottom:14vh;width:min(58vw,720px);animation:schaukel 4s ease-in-out infinite}@keyframes schaukel{50%{transform:translateY(8px) rotate(-1.2deg)}}
+@media(max-width:600px){#boot{width:92vw;bottom:24vh}}
+#final{background:var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:min(980px,100%);margin:auto}
+.ticket{border-radius:20px;overflow:hidden;color:var(--ink);background:var(--snow);display:flex;flex-direction:column}.ticket.o{background:var(--or)}
+.feld{position:relative;height:min(38vh,290px);display:grid;place-content:center;justify-items:center;text-align:center;padding:10px}
+.feld img{height:min(15vh,120px);width:auto;max-width:100%;object-fit:contain}.feld b{font-weight:800;font-size:clamp(20px,3vw,32px);line-height:1.1}.feld span{font-size:15px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.ticket>button{margin:14px;background:var(--ink);color:#fff}
+.weg{opacity:.6}
+#ende{text-align:center;min-height:3.2em;margin:0 auto;max-width:56ch}
+@media(max-width:600px){.tickets{gap:10px}.feld{height:29vh}.ticket>button{margin:8px;padding:10px 6px;font-size:15px}}
+.pola{background:#fff;color:var(--ink);padding:12px 12px 14px;margin:0;border-radius:4px;box-shadow:0 10px 26px #0006;font-weight:500;line-height:1.25}.pola img{display:block;border-radius:2px;object-fit:cover}.pola figcaption{padding-top:10px}
+.wir{display:flex;align-items:center;gap:clamp(24px,6vw,90px);margin-top:26px}.wir .pola{transform:rotate(-3deg);flex:none}.wir img{height:min(52vh,520px)}.wir ul{list-style:none;margin:0;padding:0;font-weight:800;font-size:clamp(22px,3.2vw,42px);line-height:1.15}.wir li+li{margin-top:.7em}.schnee{background-color:var(--snow)}
+#weiter:not([hidden]){animation:auf .35s}@keyframes auf{from{opacity:0;transform:translateY(12px)}}
+#final .duo{height:min(22vh,170px);aspect-ratio:1;object-fit:cover;object-position:50% 45%;border-radius:12px;border:4px solid #fff}
+@media(max-width:600px){.wir{flex-direction:column;align-items:flex-start;gap:26px;margin-top:14px}.wir .pola{align-self:center}.wir img{height:38vh}#final .duo{height:14vh}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition:none!important}#boot{animation:none}}
+</style></head><body>
+<main>
+<section id="hinweise" style="background-image:url(hint1.jpg)">
+ <div><h1>Drei Hinweise für Emy</h1><p>Nach jedem darfst du raten.</p></div>
+ <div><div class="karten"><button id="k0">Hinweis 1 aufdecken</button><button id="k1" disabled>Hinweis 2</button><button id="k2" disabled>Hinweis 3</button></div>
+ <div id="raten" hidden style="margin-top:18px"><p id="say" role="status">Dein Tipp?</p><div class="row"><button data-r="Nö.">Katzen</button><button data-r="Auch nicht.">Rentiere</button><button data-r="ja">Huskys</button></div></div></div>
+</section>
+<section id="huskys" class="dark" style="background-image:url(reveal.jpg)">
+ <div><h1>Huskys!</h1><p>Ein Wochenende im Schwarzwald, im Februar 2027. Einmal streicheln bitte.</p></div>
+ <button id="husky" aria-label="Husky streicheln"><img src="husky.png" alt=""></button>
+</section>
+<section id="wald" class="dark" style="background-image:url(day.jpg)">
+ <i id="dunkel"></i><img id="schlitten" src="schlitten.png" alt="Hundeschlitten mit drei Huskys">
+ <div><h1>Tagsüber: ab in den Wald</h1><p>Huskytour bei Hornberg. Liegt kein Schnee, ziehen sie einen Wagen.</p></div>
+ <div class="row"><button id="hopp" class="an">Los</button></div>
+</section>
+<section id="huette" style="background-image:url(eve.jpg);--p:78%">
+ <i id="nacht"></i>
+ <div><h1>Abends: nur wir zwei</h1><p>Blockhütte in Schenkenzell, nur für zwei.</p></div>
+ <div class="row"><button class="g">Kamin an</button><button class="g">Kochen</button><button class="g">Grauburgunder auf</button><button class="g">Handys aus</button></div>
+</section>
+<section class="dark schnee">
+ <div><h1>Warum das zu uns passt</h1><div class="wir"><figure class="pola"><img src="foto2.jpg" alt="Wir zwei im Aufzug"></figure><ul><li>Raus aus der Stadt</li><li>Hunde, Schnee, Kamin</li><li>Abends kochen und Grauburgunder</li></ul></div></div>
+</section>
+<section class="dark" style="background-color:var(--snow)">
+ <div><h1>Was es kostet</h1><p>Ein Wochenende im Februar 2027, eine Nacht</p>
+ <div class="kosten"><div><b>290 €</b>Huskytour, 2 × 145 €</div><div><b>ab 78 €</b>Blockhütte, eine Nacht zu zweit</div><div><b>80 €</b>Essen und Wein, geschätzt</div></div>
+ <p class="summe">Rund 450 € für uns beide</p><p>Sprit kommt noch dazu.</p></div>
+</section>
+<section id="oder" class="dark" style="background-color:#fff"><div><h1>Oder …</h1></div></section>
+<section id="stadt" style="background-image:url(city.jpg)">
+ <i id="grau"></i>
+ <div class="tafel"><h1>Stell dir den Schwörmontag vor. Nur in Orange.</h1></div>
+ <label class="reg" for="regler"><span id="rtext">Dreh das Orange auf</span><input id="regler" type="range" min="0" max="100" value="0"></label>
+</section>
+<section id="koenig" class="orange">
+ <div><h1>Königstag in Amsterdam</h1><p>Am 27. April feiern die Niederlande den Geburtstag ihres Königs. 2027 wird er 60.</p><p>Nabada gibt es auch, nur auf den Grachten. Und alle tragen Orange.</p><button id="hoch">Uns krönen</button></div>
+ <div id="paar"><div class="fig"><span><svg class="kr" viewBox="-300 -250 600 470" aria-hidden="true"><use href="#kr"/></svg><img src="er_wiese.png" alt="Er"></span><svg class="leib" viewBox="0 0 200 230" aria-hidden="true"><path class="arm l" d="M62 40L30 104" stroke="#ffa94d" stroke-width="27" stroke-linecap="round"/><path class="arm r" d="M138 40L170 104" stroke="#ffa94d" stroke-width="27" stroke-linecap="round"/><path d="M66 140H134L132 218H108L100 165L92 218H68Z" fill="#1d3345"/><path d="M60 226Q60 212 78 212H96V226ZM140 226Q140 212 122 212H104V226Z" fill="#fff"/><rect x="85" y="0" width="30" height="34" fill="#d9a27c"/><path d="M50 48Q50 22 78 20Q100 34 122 20Q150 22 150 48L142 150H58Z" fill="#ff9d2e"/><path d="M100 28Q126 30 122 20Q150 22 150 48L142 150H100Z" fill="#ff8a12"/><path d="M58 138H142L141 150H59Z" fill="#fff"/></svg></div><div class="fig"><span><svg class="kr" viewBox="-300 -250 600 470" aria-hidden="true"><use href="#kr"/></svg><img src="sie_wiese.png" alt="Emy"></span><svg class="leib" viewBox="0 0 200 230" aria-hidden="true"><path class="arm l" d="M62 40L30 104" stroke="#ffb866" stroke-width="27" stroke-linecap="round"/><path class="arm r" d="M138 40L170 104" stroke="#ffb866" stroke-width="27" stroke-linecap="round"/><path d="M80 150H96V214H80ZM104 150H120V214H104Z" fill="#e3b08f"/><path d="M68 226Q68 210 82 210H97V226ZM132 226Q132 210 118 210H103V226Z" fill="#ae1c28"/><rect x="87" y="0" width="26" height="34" fill="#e3b08f"/><path d="M58 46Q60 22 82 20Q100 36 118 20Q140 22 142 46L134 92L160 176Q100 190 40 176L66 92Z" fill="#ffb347"/><path d="M100 30Q122 30 118 20Q140 22 142 46L134 92L160 176Q130 183 100 183Z" fill="#ff9d2e"/><path d="M66 88H134L136 100H64Z" fill="#fff"/></svg></div></div>
+ <svg width="0" height="0" style="position:absolute"><g id="kr"><path d="M-240 150L-270-120L-130 10L0-200L130 10L270-120L240 150Z" fill="#ffcf70"/><path d="M0-200L130 10L270-120L240 150H0Z" fill="#ffb93f"/><rect x="-248" y="140" width="496" height="66" rx="12" fill="#e08a00"/><circle cx="-270" cy="-130" r="26" fill="#fff"/><circle cy="-212" r="30" fill="#fff"/><circle cx="270" cy="-130" r="26" fill="#fff"/><circle cx="-140" cy="173" r="17" fill="#ae1c28"/><circle cy="173" r="17" fill="#21468b"/><circle cx="140" cy="173" r="17" fill="#ae1c28"/></g></svg>
+</section>
+<section id="club" style="background-image:url(club.jpg);--p:78%">
+ <i id="takt"></i>
+ <div><h1>Montag: Königsnacht</h1><p>Am Abend vorher sind die Clubs dran. Mach alle vier Spuren an.</p></div>
+ <figure class="pola" id="bahn" hidden><img src="bahn.jpg" alt="Emy schläft in der Bahn, er grinst daneben"><figcaption>Heimweg</figcaption></figure>
+ <div class="pads"><button data-s="kick" aria-pressed="false">Kick</button><button data-s="hat" aria-pressed="false">Hi-Hat</button><button data-s="clap" aria-pressed="false">Clap</button><button data-s="bass" aria-pressed="false">Bass</button></div>
+</section>
+<section id="gracht" style="background-image:url(canal.jpg)">
+ <div class="tafel"><h1>Dienstag: Nabada auf Holländisch</h1><p>Straßenpartys gratis, danach anderthalb Stunden Partyboot mit Open Bar.</p></div>
+ <img id="boot" src="boot.png" alt="Partyboot in Orange, wir zwei mittendrin">
+ <div class="row"><button id="party" class="an">Konfetti</button></div>
+</section>
+<section class="orange">
+ <div><h1>Warum das zu uns passt</h1><div class="wir"><figure class="pola"><img src="foto3.jpg" alt="Wir zwei unterwegs zum Feiern"></figure><ul><li>Techno</li><li>Schwörmontag, nur größer</li><li>Mal kein Festival auf dem Acker</li></ul></div></div>
+</section>
+<section class="orange">
+ <div><h1>Was es kostet</h1><p>Montag, 26. bis Dienstag, 27. April 2027, eine Nacht</p>
+ <div class="kosten"><div><b>150–200 €</b>Hotel am Stadtrand, geschätzt</div><div><b>150 €</b>Partyboot, 2 × 75 €</div><div><b>60 €</b>Clubnacht, 2 × ca. 30 €</div></div>
+ <p class="summe">Rund 360 bis 410 € für uns beide</p><p>Essen und Anreise kommen noch dazu. Montag und Dienstag müssten wir freinehmen.</p></div>
+</section>
+<section id="final">
+ <h1 style="margin-inline:auto;text-align:center">Such dir eins aus</h1>
+ <div class="tickets">
+ <div class="ticket"><div class="feld"><img src="husky.png" alt=""><b>Huskys und Hütte</b><span>Schwarzwald, Februar 2027</span><span>ca. 450 €, mit Essen</span><canvas data-c="#8fb8c9"></canvas></div><button data-w="0">Aufdecken</button></div>
+ <div class="ticket o"><div class="feld"><img src="boot.png" alt=""><b>Königstag</b><span>Amsterdam, 26. und 27. April 2027</span><span>ca. 360–410 €, ohne Essen und Anreise</span><canvas data-c="#ffcf70"></canvas></div><button data-w="1">Aufdecken</button></div>
+ </div>
+ <p id="ende" role="status"></p>
+</section>
+</main>
+<nav><button id="zurueck">Zurück</button><button id="weiter">Weiter</button></nav><i id="wisch"></i>
+<script>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],S=$$('section'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=0;const fertig=new Set(),MUSS=['hinweise','huskys','wald','huette','stadt','koenig','club','gracht'],knopf=()=>{$('#weiter').hidden=n==S.length-1||(MUSS.includes(S[n].id)&&!fertig.has(S[n].id))},ok=i=>{fertig.add(i);knopf()};
+const zeig=i=>{n=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.hidden=j!=n);$('#zurueck').style.visibility=n?'visible':'hidden';knopf();if(S[n].id!='club')still();if(S[n].id=='final')requestAnimationFrame(lack)};
+const vor=()=>{if($('#weiter').hidden)return;if(S[n].id=='oder'&&!ruhig){const w=$('#wisch');w.classList.add('los');setTimeout(()=>zeig(n+1),640);setTimeout(()=>{w.classList.remove('los');konfetti(50)},1300)}else zeig(n+1)};
+const klick=()=>{if(!$('#wisch').classList.contains('los'))vor()};
+$('#weiter').onclick=klick;$('#zurueck').onclick=()=>zeig(n-1);
+addEventListener('keydown',e=>{if(e.target.type=='range')return;if(e.key=='ArrowRight')klick();if(e.key=='ArrowLeft')zeig(n-1)});
+const konfetti=m=>{if(ruhig)return;for(let i=0;i<m;i++){const k=document.createElement('i');k.className='konf';k.style.cssText=`left:${Math.random()*100}vw;background:${['#fff','#ffcf70','#ae1c28','#21468b','#ff8a1f'][i%5]};--x:${Math.random()*160-80}px;--t:${1.8+Math.random()*2}s;animation-delay:${Math.random()*.5}s`;document.body.append(k);setTimeout(()=>k.remove(),4600)}};
+// Hinweise
+const T=['Zieh dich warm an','Wir sind nicht allein','Unsere Begleiter haben vier Pfoten'];
+T.forEach((t,i)=>{const b=$('#k'+i);b.onclick=()=>{b.textContent=t;b.classList.add('auf');b.disabled=true;const h=$('#hinweise');h.style.backgroundImage=`url(hint${i+1}.jpg)`;h.style.setProperty('--p',i?'78%':'50%');if(i<2){const c=$('#k'+(i+1));c.disabled=false;c.textContent=`Hinweis ${i+2} aufdecken`}else $('#raten').hidden=false}});
+$$('[data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r=='ja'){fertig.add('hinweise');zeig(1)}else $('#say').textContent=b.dataset.r});
+// Husky
+$('#husky').onclick=()=>{const h=$('#husky');ok('huskys');h.classList.remove('wackel');void h.offsetWidth;h.classList.add('wackel');const r=h.getBoundingClientRect();for(let i=0;i<5;i++){const s=document.createElement('div');s.className='herz';s.innerHTML='<svg viewBox="0 0 24 24"><path fill="#d8443a" d="M12 21C4 15 1 11 1 7a5.500 5.500 0 0 1 11-2 5.500 5.500 0 0 1 11 2c0 4-3 8-11 14Z"/></svg>';s.style.cssText=`left:${r.left+r.width*(.25+Math.random()*.5)}px;top:${r.top+r.height*.3}px;--x:${Math.random()*120-60}px`;S[1].append(s);setTimeout(()=>s.remove(),1400)}};
+// Schlitten
+let f=0;$('#hopp').onclick=()=>{f=f>2?0:f+1;$('#schlitten').style.transform=`translateX(${[0,12,30,115][f]}vw)`;$('#dunkel').style.opacity=f*.27;$('#wald').classList.toggle('dark',f<2);$('#hopp').textContent=['Los','Schneller','Noch schneller','Nochmal'][f];if(f==3)ok('wald')};
+// Hütte
+$$('.g').forEach(b=>b.onclick=()=>{b.classList.toggle('an');const a=$$('.g.an').length;$('#nacht').style.opacity=.72-a*.18;if(a==4)ok('huette')});
+// Stadt
+let voll=false;$('#regler').oninput=e=>{const v=+e.target.value;$('#grau').style.opacity=1-v/100;if(v>96&&!voll){voll=true;konfetti(70);ok('stadt')}if(v<50)voll=false};
+$('#hoch').onclick=()=>{$('#paar').classList.add('ja');setTimeout(()=>konfetti(60),ruhig?0:800);ok('koenig')};$('#party').onclick=()=>{konfetti(90);ok('gracht')};
+// Beat
+let ac,uhr,naechst,st=0,rausch;const an=new Set();
+const huell=(z,v,d)=>{const g=ac.createGain();g.gain.setValueAtTime(v,z);g.gain.exponentialRampToValueAtTime(.001,z+d);g.connect(ac.destination);return g};
+const noise=(z,v,d,hz,typ)=>{const q=ac.createBufferSource(),fi=ac.createBiquadFilter();q.buffer=rausch;fi.type=typ;fi.frequency.value=hz;q.connect(fi);fi.connect(huell(z,v,d));q.start(z);q.stop(z+d)};
+const spiel=(i,z)=>{if(an.has('kick')&&i%4==0){const o=ac.createOscillator();o.frequency.setValueAtTime(150,z);o.frequency.exponentialRampToValueAtTime(42,z+.12);o.connect(huell(z,.8,.3));o.start(z);o.stop(z+.3);if(!ruhig)setTimeout(()=>$('#takt').animate([{opacity:.32},{opacity:0}],320),Math.max(0,(z-ac.currentTime)*1000))}
+if(an.has('hat')&&i%4==2)noise(z,.22,.07,8000,'highpass');if(an.has('clap')&&i%8==4)noise(z,.4,.16,1700,'bandpass');
+if(an.has('bass')&&i%4){const o=ac.createOscillator(),fi=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=[55,55,55,65.4,55,55,82.4,55,55,55,49,55,55,65.4,55,73.4][i];fi.type='lowpass';fi.Q.value=9;fi.frequency.setValueAtTime(900,z);fi.frequency.exponentialRampToValueAtTime(140,z+.13);o.connect(fi);fi.connect(huell(z,.24,.15));o.start(z);o.stop(z+.16)}};
+function still(){clearInterval(uhr);uhr=0;an.clear();$$('.pads button').forEach(b=>{b.classList.remove('an');b.setAttribute('aria-pressed','false')})}
+$$('.pads button').forEach(b=>b.onclick=()=>{const s=b.dataset.s,x=!an.has(s);x?an.add(s):an.delete(s);b.classList.toggle('an',x);b.setAttribute('aria-pressed',x);if(an.size==4){ok('club');$('#bahn').hidden=false}try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();rausch=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume();if(!uhr){naechst=ac.currentTime+.06;st=0;uhr=setInterval(()=>{if(naechst<ac.currentTime-.3)naechst=ac.currentTime+.05;while(naechst<ac.currentTime+.14){spiel(st,naechst);st=(st+1)%16;naechst+=60/132/4}},30)}}catch(e){}});
+// Tickets
+const offen=[false,false],W=$$('[data-w]'),C=$$('canvas');let da=false,wahl=-1;
+const auf=i=>{if(offen[i])return;offen[i]=true;C[i].hidden=true;W[i].textContent='Das nehmen wir'};
+function lack(){if(da)return;da=true;C.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1,x=c.getContext('2d');c.width=r.width*d;c.height=r.height*d;x.scale(d,d);x.fillStyle=c.dataset.c;x.fillRect(0,0,r.width,r.height);x.fillStyle='#ffffff55';for(let k=-r.height;k<r.width;k+=34){x.beginPath();x.moveTo(k,r.height);x.lineTo(k+r.height,0);x.lineTo(k+r.height+13,0);x.lineTo(k+13,r.height);x.fill()}x.fillStyle='#12242b';x.font='800 22px Rubik,sans-serif';x.textAlign='center';x.fillText('Hier rubbeln',r.width/2,r.height/2+8);
+let l=null;const pos=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+c.onpointerdown=e=>{l=pos(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!l)return;const p=pos(e);x.globalCompositeOperation='destination-out';x.lineWidth=46;x.lineCap='round';x.beginPath();x.moveTo(...l);x.lineTo(...p);x.stroke();l=p};
+c.onpointerup=c.onpointercancel=()=>{l=null;const a=x.getImageData(0,0,c.width,c.height).data;let w=0,m=0;for(let k=3;k<a.length;k+=160){m++;if(!a[k])w++}if(w/m>.45)auf(i)}})}
+W.forEach((b,i)=>b.onclick=()=>{if(!offen[i])return auf(i);if(!offen.every(Boolean)){$('#ende').textContent='Erst beide aufrubbeln.';return}
+wahl=i;$$('.feld img').forEach((m,j)=>{m.src=j==i?'foto1.jpg':['husky.png','boot.png'][j];m.classList.toggle('duo',j==i)});$$('.ticket').forEach((t,j)=>t.classList.toggle('weg',j!=i));W.forEach((q,j)=>q.textContent=j==i?'Gewählt':'Doch lieber das');$('#ende').textContent=['Huskys. Abgemacht.','Amsterdam. Abgemacht.'][i];konfetti(100)});
+zeig(0);
+}</script>
+</body></html>
+
+</body></html>
